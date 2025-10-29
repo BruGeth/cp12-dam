@@ -1,5 +1,5 @@
 import * as Location from 'expo-location';
-import { use, useEffect , useState} from 'react';
+import { useEffect , useState} from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Accelerometer } from 'expo-sensors';
 
