@@ -18,6 +18,15 @@ export default function App() {
       let location = await Location.getCurrentPositionAsync({});
       setLocation(location.coords);
     })();
+
+    const subscription = Accelerometer.addListener(accelerometerData => {
+      setAccelerometerData(accelerometerData);
+    });
+
+    return () => {
+      subscription && subscription.remove();
+    };
+
   }, []);
 
   return (
