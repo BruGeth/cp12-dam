@@ -3,6 +3,7 @@ import { useEffect , useState} from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 export default function App() {
+  const [location, setLocation] = useState(null);
   const [errorMsg, setErrorMsg] = useState(null);
 
   useEffect(() => {
@@ -12,13 +13,22 @@ export default function App() {
         setErrorMsg('Permiso denegado para acceder al GPS');
         return;
       }
-      
+      let location = await Location.getCurrentPositionAsync({});
+      setLocation(location.coords);
     })();
   }, []);
 
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
+      <Text style={styles.title}>Sensores del Dispositivo</Text>
+      {location ? (
+        <>
+        <Text>Latitud: {location.latitude.toFixed(4)}</Text>
+        <Text>Longitud: {location.longitude.toFixed(4)}</Text>
+      </>
+      ) : (
+        <Text>Obteniendo ubicación...</Text>
+      )}
     </View>
   );
 }
@@ -29,5 +39,10 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    marginBottom: 20,
   },
 });
