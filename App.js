@@ -1,12 +1,16 @@
 import * as Location from 'expo-location';
-import { useEffect , useState} from 'react';
+import { use, useEffect , useState} from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Accelerometer } from 'expo-sensors';
 
 export default function App() {
   const [location, setLocation] = useState(null);
   const [errorMsg, setErrorMsg] = useState(null);
-  const [accelerometerData, setAccelerometerData] = useState(null);
+  const [data, setData] = useState({
+    x: 0,
+    y: 0,
+    z: 0
+  });
 
   useEffect(() => {
     (async () => {
@@ -19,8 +23,8 @@ export default function App() {
       setLocation(location.coords);
     })();
 
-    const subscription = Accelerometer.addListener(accelerometerData => {
-      setAccelerometerData(accelerometerData);
+    const subscription = Accelerometer.addListener(accData => {
+      setData(accData);
     });
 
     return () => {
@@ -40,6 +44,10 @@ export default function App() {
       ) : (
         <Text>Obteniendo ubicación...</Text>
       )}
+      <Text style={{marginTop: 20 }}>
+        Acelerómetro -{'>'} x: {data.x.toFixed(2)} | y: {data.y.toFixed(2)} | z: {data.z.toFixed(2)}"
+      </Text>
+      {errorMsg && <Text style={styles.error}>{errorMsg}</Text>}
     </View>
   );
 }
@@ -56,4 +64,5 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: 20,
   },
+  error: { color: 'red', marginTop: 10 },
 });
