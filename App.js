@@ -1,10 +1,12 @@
 import * as Location from 'expo-location';
 import { useEffect , useState} from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { Accelerometer } from 'expo-sensors';
 
 export default function App() {
   const [location, setLocation] = useState(null);
   const [errorMsg, setErrorMsg] = useState(null);
+  const [accelerometerData, setAccelerometerData] = useState(null);
 
   useEffect(() => {
     (async () => {
