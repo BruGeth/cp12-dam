@@ -40,12 +40,17 @@ export default function App() {
         <>
         <Text>Latitud: {location.latitude.toFixed(4)}</Text>
         <Text>Longitud: {location.longitude.toFixed(4)}</Text>
+        <Text>
+          Velocidad: {(typeof location.speed === 'number' && location.speed >= 0)
+            ? location.speed.toFixed(2) + ' m/s'
+            : 'N/A'}
+        </Text>
       </>
       ) : (
         <Text>Obteniendo ubicación...</Text>
       )}
       <Text style={{marginTop: 20 }}>
-        Acelerómetro -{'>'} x: {data.x.toFixed(2)} | y: {data.y.toFixed(2)} | z: {data.z.toFixed(2)}"
+        Acelerómetro -{'>'} x: {data.x.toFixed(2)} | y: {data.y.toFixed(2)} | z: {data.z.toFixed(2)}
       </Text>
       {errorMsg && <Text style={styles.error}>{errorMsg}</Text>}
     </View>
